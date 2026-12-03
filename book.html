@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add("is-cover");</script>
+  <title>Book Your Stay | Havanna Jungle Stay, South Goa</title>
+  <meta name="description" content="Book Havanna Jungle Stay directly on WhatsApp. Check-in 1 PM, check-out 11 AM. Palolem Road, Agonda, Canacona, Goa." />
+  <meta name="theme-color" content="#0f3526" />
+  <link rel="icon" href="images/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="book">
+<main id="top">
+
+  <!-- booking -->
+  <section class="pad book" style="padding-top:clamp(8rem, 14vw, 11rem)">
+    <svg class="lf lf--mon"><use href="#monstera"/></svg>
+    <svg class="lf lf--palm"><use href="#palm"/></svg>
+    <div class="container book__grid">
+      <div>
+        <p class="eyebrow eyebrow--light">book your stay today!</p>
+        <h1 class="title title--light split">Slow down.<br><em>We'll hold the room.</em></h1>
+        <p class="lead" style="margin-top:1.4rem" data-fade>Send your dates and we'll reply on WhatsApp with availability, today's best rate &amp; any launch offers.</p>
+        <ul class="book__perks" data-fade>
+          <li>Direct rates — no booking fees</li>
+          <li>Help with scooty rentals</li>
+          <li>Local tips for South Goa</li>
+          <li>Real humans, quick replies</li>
+        </ul>
+      </div>
+
+      <form class="book__form" id="bookForm" novalidate>
+        <h3>Check the vibe-ability ✨</h3>
+        <div class="field">
+          <label for="fName">Your name</label>
+          <input id="fName" type="text" placeholder="e.g. Aarav" autocomplete="name" required />
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="fIn">Check-in</label><input id="fIn" type="date" required /></div>
+          <div class="field"><label for="fOut">Check-out</label><input id="fOut" type="date" required /></div>
+        </div>
+        <div class="field">
+          <span class="label">Room</span>
+          <div class="seg" role="radiogroup" aria-label="Room type">
+            <label><input type="radio" name="room" value="Cosy Room with Pool View" checked /><span>💦 Pool View Room</span></label>
+            <label><input type="radio" name="room" value="Earthy Hut" /><span>🛖 Earthy Hut</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Guests</span>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
+            <output id="guests">2</output>
+            <button type="button" data-step="1" aria-label="More guests">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fNote">Anything else? (optional)</label>
+          <textarea id="fNote" rows="2" placeholder="breakfast, arrival time, celebrating something…"></textarea>
+        </div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button type="submit" class="btn btn--lime btn--block btn--big">Send on WhatsApp 💬</button>
+        <p class="book__alt">or call <a href="tel:+917875522063">+91 78755 22063</a> · <a href="tel:+917083961997">+91 70839 61997</a></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- notes -->
+  <section class="pad" style="background:var(--card)">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">the fine print, but make it cute</p><h2 class="title split">Before you <em>arrive</em></h2></div></div>
+      <div class="notes__grid">
+        <div class="note note--a"><b>1:00 PM</b><span>check-in</span></div>
+        <div class="note note--b"><b>11:00 AM</b><span>check-out</span></div>
+        <div class="note"><span class="note__emoji">🪪</span>Carry a valid government-issued photo ID for all adult guests.</div>
+        <div class="note"><span class="note__emoji">🕒</span>Share your approximate arrival time so we're ready to welcome you.</div>
+        <div class="note"><span class="note__emoji">⏰</span>Early check-in / late check-out subject to availability (may be chargeable).</div>
+        <div class="note note--wide"><span class="note__emoji">💚</span>Our team is our family. Please treat them with the same kindness, warmth &amp; respect you'd extend to your own.</div>
+        <div class="note"><span class="note__emoji">💬</span>Special request or need help planning? Just drop us a message.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section class="pad">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">quick answers</p><h2 class="title split">FA<em>Qs</em></h2></div></div>
+      <div class="faq">
+        <details><summary>What are the check-in and check-out times?</summary><p>Check-in begins at 1:00 PM and check-out is by 11:00 AM. Early check-in and late check-out depend on availability and may be chargeable.</p></details>
+        <details><summary>Is breakfast included?</summary><p>If you've opted for breakfast, it's complimentary and served at Café Sutra between 9:00 and 11:00 AM. Please be on time — we don't serve breakfast at 11:01 AM! 😄</p></details>
+        <details><summary>How far are the beaches?</summary><p>Palolem beach is about 6 minutes away, and Patnem, Agonda, Galgibaga &amp; Butterfly beach are all around 10 minutes away.</p></details>
+        <details><summary>Can you help with a scooty?</summary><p>Yes! Just ask us and we'll help you find an affordable scooty to explore South Goa.</p></details>
+        <details><summary>Is there parking and Wi-Fi?</summary><p>Yes — there's parking space on the property and free Wi-Fi throughout.</p></details>
+        <details><summary>What should I carry?</summary><p>A valid government-issued photo ID for every adult guest, swimwear for the pool, and zero plans. 🌴</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section class="pad" style="padding-top:0">
+    <div class="container contact__grid">
+      <div>
+        <p class="eyebrow">find us in the jungle</p>
+        <h2 class="title split">Come as you <em>are</em>.</h2>
+        <div class="contact__block"><span>📞 Telephone</span><a href="tel:+917875522063">+91 78755 22063</a><a href="tel:+917083961997">+91 70839 61997</a></div>
+        <div class="contact__block"><span>📸 Social</span><a href="https://www.instagram.com/havannastaysgoa/" target="_blank" rel="noopener">@havannastaysgoa</a></div>
+        <div class="contact__block"><span>📍 Address</span><a href="https://www.google.com/maps/search/?api=1&query=Havanna+Jungle+Stay+Palolem+Road+Agonda+Canacona+Goa+403702" target="_blank" rel="noopener">Havanna Jungle Stay, Dumane, Palolem Road, Shristhal, Agonda, Canacona, Goa 403702</a></div>
+      </div>
+      <div class="contact__map" data-fade>
+        <iframe title="Map to Havanna Jungle Stay" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Havanna%20Jungle%20Stay%2C%20Palolem%20Road%2C%20Canacona%2C%20Goa%20403702&z=14&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/layout.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
