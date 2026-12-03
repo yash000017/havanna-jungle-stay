@@ -190,15 +190,20 @@
     const xTo = gsap.quickTo(cursor, "x", { duration: .3, ease: "power3" });
     const yTo = gsap.quickTo(cursor, "y", { duration: .3, ease: "power3" });
     const label = $(".cursor__label", cursor);
-    window.addEventListener("mousemove", (e) => { xTo(e.clientX); yTo(e.clientY); });
     $$(".reveal-img, .strip__item, .masonry figure, .mood:not(.mood--end)").forEach((el) => el.dataset.cursor ||= "view");
-    document.addEventListener("mouseover", (e) => {
-      const lab = e.target.closest("[data-cursor]");
-      const hov = e.target.closest("a, button, label, summary");
+    let cx = -1, cy = -1;
+    const setState = (target) => {
+      const lab = target ? target.closest("[data-cursor]") : null;
+      const hov = target ? target.closest("a, button, label, summary") : null;
       cursor.classList.toggle("has-label", !!lab);
       cursor.classList.toggle("is-hover", !lab && !!hov);
       if (lab) label.textContent = lab.dataset.cursor;
-    });
+    };
+    window.addEventListener("mousemove", (e) => { cx = e.clientX; cy = e.clientY; xTo(cx); yTo(cy); });
+    document.addEventListener("mouseover", (e) => setState(e.target));
+    // content scrolls under a still mouse without firing mouseover — re-check on scroll
+    window.addEventListener("scroll", () => { if (cx >= 0) setState(document.elementFromPoint(cx, cy)); }, { passive: true });
+    document.addEventListener("mouseleave", () => { cx = -1; setState(null); });
   }
 
   if (G && canHover) {
@@ -388,14 +393,24 @@
     const pImg = $("img", preview);
     const xTo = gsap.quickTo(preview, "x", { duration: .5, ease: "power3" });
     const yTo = gsap.quickTo(preview, "y", { duration: .5, ease: "power3" });
-    window.addEventListener("mousemove", (e) => { xTo(e.clientX - 150); yTo(e.clientY - 190); });
-    $$(".hlist__row").forEach((row) => {
-      row.addEventListener("mouseenter", () => {
+    // Track which row is under the pointer. Re-check on scroll too: rows can slide
+    // out from under a still mouse, and mouseleave never fires in that case.
+    let px = -1, py = -1, active = null;
+    const update = () => {
+      const el = px < 0 ? null : document.elementFromPoint(px, py);
+      const row = el ? el.closest(".hlist__row[data-img]") : null;
+      if (row === active) return;
+      active = row;
+      if (row) {
         pImg.src = row.dataset.img;
-        gsap.to(preview, { opacity: 1, scale: 1, rotate: gsap.utils.random(-8, 8), duration: .5, ease: "back.out(1.7)" });
-      });
-      row.addEventListener("mouseleave", () => gsap.to(preview, { opacity: 0, scale: .6, duration: .3 }));
-    });
+        gsap.to(preview, { opacity: 1, scale: 1, rotate: gsap.utils.random(-8, 8), duration: .5, ease: "back.out(1.7)", overwrite: "auto" });
+      } else {
+        gsap.to(preview, { opacity: 0, scale: .6, duration: .3, overwrite: "auto" });
+      }
+    };
+    window.addEventListener("mousemove", (e) => { px = e.clientX; py = e.clientY; xTo(px - 150); yTo(py - 190); update(); });
+    window.addEventListener("scroll", update, { passive: true });
+    document.addEventListener("mouseleave", () => { px = -1; update(); });
   }
 
   /* ---------- 12. gallery filter + lightbox ---------- */
